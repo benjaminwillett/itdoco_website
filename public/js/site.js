@@ -249,7 +249,9 @@
   var booking = $("#booking-dialog");
   var bookingFrame = $("#booking-iframe");
   var bookingUrl = booking ? booking.getAttribute("data-embed-url") : "";
-  if (booking && bookingFrame && bookingUrl && typeof booking.showModal === "function") {
+  // Microsoft Bookings permits embedding only from HTTPS pages.
+  if (window.location.protocol === "https:" && booking && bookingFrame && bookingUrl &&
+      typeof booking.showModal === "function") {
     var bookingOpener = null;
     $$("[data-booking]").forEach(function (a) {
       a.addEventListener("click", function (e) {
