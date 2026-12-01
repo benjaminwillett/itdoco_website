@@ -7,6 +7,7 @@ README.md
 SYNTHETIC_EVIDENCE_GENERATOR.md
 SYNTHETIC_NETWORK_DESIGN.md
 build/commercial_manifest.txt
+build/itdoco-homepage.html
 build/make_synthetic_assets.py
 build/package_release.py
 build/review_sample_pdf.py
