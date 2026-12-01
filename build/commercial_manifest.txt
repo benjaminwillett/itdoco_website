@@ -51,6 +51,7 @@ public/img/gallery/summary-full.webp
 public/img/gallery/topology-1400.webp
 public/img/gallery/topology-800.webp
 public/img/gallery/topology-full.webp
+public/img/gallery/topology-phone.webp
 public/img/hero/cover-1200.webp
 public/img/hero/cover-480.webp
 public/img/hero/cover-640.webp
@@ -66,6 +67,10 @@ public/img/hero/page3-full.webp
 public/img/itdoco-mark.svg
 public/img/network-texture.svg
 public/img/og-image.png
+public/img/suite/appdoco.webp
+public/img/suite/netdoco.webp
+public/img/suite/secdoco.webp
+public/img/suite/sysdoco.webp
 public/img/topology-poster-1280.webp
 public/img/topology-poster-800.webp
 public/img/topology-poster-full.webp
