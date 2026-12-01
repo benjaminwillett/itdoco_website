@@ -78,7 +78,7 @@ def test_download_button_needs_no_registration_and_does_not_preload():
 def test_findings_showcase():
     i = PAGE.index('id="findings"')
     block = PAGE[i:PAGE.index("</section>", i)]
-    assert "More than documentation. Actionable network insights." in block
+    assert "See what needs attention and verify the finding." in block
     for title in ("Identify configuration issues", "Understand the evidence", "Plan improvements"):
         assert f"<h3>{title}</h3>" in block
     assert "synthetic" in block                              # the sample's findings are from the fictional network

@@ -27,6 +27,7 @@ public/fonts/OFL-Poppins.txt
 public/fonts/inter-latin-var.woff2
 public/fonts/poppins-latin-500.woff2
 public/fonts/poppins-latin-600.woff2
+public/img/appdoco-mark.svg
 public/img/apple-touch-icon.png
 public/img/favicon-32.png
 public/img/favicon-48.png
@@ -65,8 +66,11 @@ public/img/hero/page3-480.webp
 public/img/hero/page3-640.webp
 public/img/hero/page3-full.webp
 public/img/itdoco-mark.svg
+public/img/netdoco-mark.svg
 public/img/network-texture.svg
 public/img/og-image.png
+public/img/secdoco-mark.svg
+public/img/server-aisle.webp
 public/img/suite/appdoco-cover.webp
 public/img/suite/appdoco-page.webp
 public/img/suite/netdoco-cover.webp
@@ -75,6 +79,7 @@ public/img/suite/secdoco-cover.webp
 public/img/suite/secdoco-page.webp
 public/img/suite/sysdoco-cover.webp
 public/img/suite/sysdoco-page.webp
+public/img/sysdoco-mark.svg
 public/img/topology-poster-1280.webp
 public/img/topology-poster-800.webp
 public/img/topology-poster-full.webp
