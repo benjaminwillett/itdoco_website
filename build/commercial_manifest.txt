@@ -28,7 +28,6 @@ public/fonts/inter-latin-var.woff2
 public/fonts/poppins-latin-500.woff2
 public/fonts/poppins-latin-600.woff2
 public/img/apple-touch-icon.png
-public/img/appopty-mark.svg
 public/img/favicon-32.png
 public/img/favicon-48.png
 public/img/gallery/connectivity-1400.webp
@@ -67,8 +66,6 @@ public/img/hero/page3-full.webp
 public/img/itdoco-mark.svg
 public/img/network-texture.svg
 public/img/og-image.png
-public/img/secopty-mark.svg
-public/img/sysopty-mark.svg
 public/img/topology-poster-1280.webp
 public/img/topology-poster-800.webp
 public/img/topology-poster-full.webp
