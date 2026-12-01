@@ -70,7 +70,15 @@ jobs:
           versioned_css = css_file.with_name(f"site.{css_digest}.css")
           versioned_css.write_bytes(css_file.read_bytes())
           html = html.replace('href="css/site.css"', f'href="css/{versioned_css.name}"')
-          page.write_text(html)
+          html = html.replace('href="#top" aria-label="ITDoco home"', 'href="./" aria-label="ITDoco home"')
+          html = html.replace('href="#related">Products', 'href="./#products">Products')
+          html = html.replace('<link rel="canonical" href="' + base + '">',
+                              '<link rel="canonical" href="' + base + 'netdoco.html">')
+          (root / 'netdoco.html').write_text(html)
+
+          homepage = Path('build/itdoco-homepage.html').read_text()
+          canonical = '<link rel="canonical" href="' + base + '">'
+          page.write_text(homepage.replace('</head>', canonical + '</head>'))
 
           sitemap = root / 'sitemap.xml'
           sitemap.write_text(sitemap.read_text().replace('https://itdoco.com/', base))
