@@ -11,7 +11,7 @@
 @font-face{font-family:Inter;src:url(fonts/inter-latin-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Poppins;src:url(fonts/poppins-latin-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Poppins;src:url(fonts/poppins-latin-600.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{color-scheme:dark;--ink:#0b1523;--panel:#111f30;--line:#314459;--silver:#e7edf4;--muted:#b6c4d4;--paper:#f2efea;--paper-line:#d9d3c9;--net:#61dfed;--sec:#c5a7ff;--sys:#ffbf74;--app:#ff97af;--head:Poppins,"Segoe UI",system-ui,sans-serif;--body:Inter,"Segoe UI",system-ui,sans-serif}
+:root{color-scheme:dark;--ink:#0b1523;--panel:#111f30;--line:#314459;--silver:#e7edf4;--muted:#b6c4d4;--paper:#f2efea;--paper-line:#d9d3c9;--net:#00bcd4;--sec:#8b5cf6;--sys:#f59e0b;--app:#f43f5e;--head:Poppins,"Segoe UI",system-ui,sans-serif;--body:Inter,"Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--silver);font:16px/1.6 var(--body)}
@@ -73,16 +73,19 @@ section{padding-block:clamp(52px,7vw,92px);scroll-margin-top:76px}
 .suite-intro{margin-top:36px;max-width:78ch;font-size:1.05rem;color:#3d4a5c}
 .suite-intro strong{color:var(--ink)}
 .chips{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
-.chips a{display:flex;flex-direction:column;gap:2px;min-height:64px;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);color:var(--silver);text-decoration:none}
+.chips a{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;min-height:64px;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);color:var(--silver);text-decoration:none}
 .chips a:hover{background:#17283d}
-.chips strong{color:var(--accent);font:600 1.1rem/1.2 var(--head)}
-.chips span{font-size:.88rem;color:var(--muted)}
+.chips img{grid-row:1/3;width:34px;height:34px}
+.chips strong{color:var(--accent);font:600 1.1rem/1.2 var(--head);align-self:end}
+.chips span{font-size:.88rem;color:var(--muted);align-self:start}
+.chips .sec strong{color:var(--accent-hover)}
 
 /* Product sections */
-.net{--accent-ink:#0b7481}.sec{--accent-ink:#6337c9}.sys{--accent-ink:#9a5300}.app{--accent-ink:#b8284e}
+.net{--accent-ink:#00758a;--accent-hover:#22cbe0;--accent-text:#022233}.sec{--accent-ink:#6d28d9;--accent-hover:#a78bfa;--accent-text:#fff}.sys{--accent-ink:#b45309;--accent-hover:#fbbf24;--accent-text:#1f1404}.app{--accent-ink:#be123c;--accent-hover:#fb7185;--accent-text:#22060d}
 .product-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
 .product .eyebrow,.product .accent{color:var(--accent)}
 .product.light .eyebrow,.product.light .accent{color:var(--accent-ink)}
+.product-mark{display:block;width:44px;height:44px;margin-bottom:14px}
 .product .question{margin-top:14px;font:600 1.15rem/1.4 var(--head)}
 .product .lede{margin-top:8px}
 .ticks{list-style:none;padding:0;margin-top:20px;display:grid;gap:10px}
@@ -93,8 +96,8 @@ section{padding-block:clamp(52px,7vw,92px);scroll-margin-top:76px}
 .example strong{color:var(--silver)}
 .product.light .example{background:#fff;border-left-color:var(--accent-ink);color:#3d4a5c}
 .product.light .example strong{color:var(--ink)}
-.product .primary{background:var(--accent);border-color:var(--accent);color:var(--ink);box-shadow:0 8px 28px color-mix(in srgb,var(--accent) 30%,transparent)}
-.product .primary:hover{background:color-mix(in srgb,var(--accent) 82%,#fff)}
+.product .primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);box-shadow:0 8px 28px color-mix(in srgb,var(--accent) 35%,transparent)}
+.product .primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .report-stack{position:relative;aspect-ratio:10/9;width:100%;max-width:480px;margin-left:auto}
 .report-stack img{position:absolute;width:60%;height:auto;border-radius:10px;background:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .report-front{left:0;bottom:0}
@@ -169,7 +172,7 @@ section{padding-block:clamp(52px,7vw,92px);scroll-margin-top:76px}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="#main" aria-label="ITDoco home"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l14 4.5v22L4 29zM36 7l-14 4.5v22L36 29z" stroke="#e7edf4" stroke-width="3"/><g stroke-width="2.6"><path d="M8.5 15.6l5.2 1.7" stroke="#61dfed"/><path d="M8.5 22.2l5.2 1.7" stroke="#c5a7ff"/><path d="M31.5 15.6l-5.2 1.7" stroke="#ffbf74"/><path d="M31.5 22.2l-5.2 1.7" stroke="#ff97af"/></g></svg>ITDoco</a>
+  <a class="brand" href="#main" aria-label="ITDoco home"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l14 4.5v22L4 29zM36 7l-14 4.5v22L36 29z" stroke="#e7edf4" stroke-width="3"/><g stroke-width="2.6"><path d="M8.5 15.6l5.2 1.7" stroke="#00bcd4"/><path d="M8.5 22.2l5.2 1.7" stroke="#8b5cf6"/><path d="M31.5 15.6l-5.2 1.7" stroke="#f59e0b"/><path d="M31.5 22.2l-5.2 1.7" stroke="#f43f5e"/></g></svg>ITDoco</a>
   <nav aria-label="Main"><a href="#products">Products</a><a href="#case-study">Case study</a><a href="#enquire">Contact</a></nav>
 </div></header>
 
@@ -189,9 +192,9 @@ section{padding-block:clamp(52px,7vw,92px);scroll-margin-top:76px}
     <svg viewBox="0 0 560 262" role="img" aria-labelledby="hospital-diagram-title hospital-diagram-desc">
       <title id="hospital-diagram-title">Four documentation views of a hospital application</title>
       <desc id="hospital-diagram-desc">The patient administration system connects to documentation views for network topology, security controls, virtual infrastructure and application delivery.</desc>
-      <g fill="none" stroke-width="2.5"><path d="M268 88V46H176" stroke="#61dfed"/><path d="M292 88V46H384" stroke="#c5a7ff"/><path d="M268 174v42H176" stroke="#ffbf74"/><path d="M292 174v42H384" stroke="#ff97af"/></g>
-      <g fill="#0b1523" stroke="#314459" stroke-width="1.5"><rect x="150" y="88" width="260" height="86" rx="12"/><rect x="4" y="20" width="172" height="52" rx="9" stroke="#61dfed"/><rect x="384" y="20" width="172" height="52" rx="9" stroke="#c5a7ff"/><rect x="4" y="190" width="172" height="52" rx="9" stroke="#ffbf74"/><rect x="384" y="190" width="172" height="52" rx="9" stroke="#ff97af"/></g>
-      <g font-family="Inter,system-ui,sans-serif" text-anchor="middle" font-size="19" font-weight="700"><text x="90" y="53" fill="#61dfed">Network</text><text x="470" y="53" fill="#c5a7ff">Security</text><text x="90" y="223" fill="#ffbf74">Cloud &amp; virtual</text><text x="470" y="223" fill="#ff97af">App delivery</text><text x="280" y="126" fill="#e7edf4" font-size="20">Patient administration</text><text x="280" y="151" fill="#b6c4d4" font-size="16" font-weight="500">Illustrative hospital application</text></g>
+      <g fill="none" stroke-width="2.5"><path d="M268 88V46H176" stroke="#00bcd4"/><path d="M292 88V46H384" stroke="#8b5cf6"/><path d="M268 174v42H176" stroke="#f59e0b"/><path d="M292 174v42H384" stroke="#f43f5e"/></g>
+      <g fill="#0b1523" stroke="#314459" stroke-width="1.5"><rect x="150" y="88" width="260" height="86" rx="12"/><rect x="4" y="20" width="172" height="52" rx="9" stroke="#00bcd4"/><rect x="384" y="20" width="172" height="52" rx="9" stroke="#8b5cf6"/><rect x="4" y="190" width="172" height="52" rx="9" stroke="#f59e0b"/><rect x="384" y="190" width="172" height="52" rx="9" stroke="#f43f5e"/></g>
+      <g font-family="Inter,system-ui,sans-serif" text-anchor="middle" font-size="19" font-weight="700"><text x="90" y="53" fill="#00bcd4">Network</text><text x="470" y="53" fill="#8b5cf6">Security</text><text x="90" y="223" fill="#f59e0b">Cloud &amp; virtual</text><text x="470" y="223" fill="#f43f5e">App delivery</text><text x="280" y="126" fill="#e7edf4" font-size="20">Patient administration</text><text x="280" y="151" fill="#b6c4d4" font-size="16" font-weight="500">Illustrative hospital application</text></g>
     </svg>
   </figure>
 </div></section>
@@ -207,15 +210,16 @@ section{padding-block:clamp(52px,7vw,92px);scroll-margin-top:76px}
   </ul>
   <p class="suite-intro"><strong>One service, four layers.</strong> An application depends on the network that carries it, the controls that protect it, the platform that hosts it and the delivery tier in front of it. Each ITDoco product documents one layer.</p>
   <ul class="chips">
-    <li class="net"><a href="#netdoco"><strong>NetDoco</strong><span>Network documentation</span></a></li>
-    <li class="sec"><a href="#secdoco"><strong>SecDoco</strong><span>Network security</span></a></li>
-    <li class="sys"><a href="#sysdoco"><strong>SysDoco</strong><span>Cloud &amp; virtual infrastructure</span></a></li>
-    <li class="app"><a href="#appdoco"><strong>AppDoco</strong><span>Application delivery</span></a></li>
+    <li class="net"><a href="#netdoco"><img src="img/netdoco-mark.svg" alt="" width="34" height="34"><strong>NetDoco</strong><span>Network documentation</span></a></li>
+    <li class="sec"><a href="#secdoco"><img src="img/secdoco-mark.svg" alt="" width="34" height="34"><strong>SecDoco</strong><span>Network security</span></a></li>
+    <li class="sys"><a href="#sysdoco"><img src="img/sysdoco-mark.svg" alt="" width="34" height="34"><strong>SysDoco</strong><span>Cloud &amp; virtual infrastructure</span></a></li>
+    <li class="app"><a href="#appdoco"><img src="img/appdoco-mark.svg" alt="" width="34" height="34"><strong>AppDoco</strong><span>Application delivery</span></a></li>
   </ul>
 </div></section>
 
 <section id="netdoco" class="product net" aria-labelledby="netdoco-title"><div class="wrap product-grid">
   <div>
+    <img class="product-mark" src="img/netdoco-mark.svg" alt="" width="44" height="44">
     <p class="eyebrow">Network documentation</p>
     <h2 id="netdoco-title"><span class="accent">NetDoco:</span> network discovery and as-built documentation</h2>
     <p class="question">What’s deployed, and how does it connect?</p>
@@ -232,6 +236,7 @@ section{padding-block:clamp(52px,7vw,92px);scroll-margin-top:76px}
 
 <section id="secdoco" class="product sec light reverse" aria-labelledby="secdoco-title"><div class="wrap product-grid">
   <div>
+    <img class="product-mark" src="img/secdoco-mark.svg" alt="" width="44" height="44">
     <p class="eyebrow">Network security</p>
     <h2 id="secdoco-title"><span class="accent">SecDoco:</span> network security and compliance reporting</h2>
     <p class="question">Which controls need attention?</p>
@@ -248,6 +253,7 @@ section{padding-block:clamp(52px,7vw,92px);scroll-margin-top:76px}
 
 <section id="sysdoco" class="product sys" aria-labelledby="sysdoco-title"><div class="wrap product-grid">
   <div>
+    <img class="product-mark" src="img/sysdoco-mark.svg" alt="" width="44" height="44">
     <p class="eyebrow">Cloud &amp; virtual infrastructure</p>
     <h2 id="sysdoco-title"><span class="accent">SysDoco:</span> cloud and virtual infrastructure documentation</h2>
     <p class="question">What runs in cloud and virtual environments?</p>
@@ -264,6 +270,7 @@ section{padding-block:clamp(52px,7vw,92px);scroll-margin-top:76px}
 
 <section id="appdoco" class="product app light reverse" aria-labelledby="appdoco-title"><div class="wrap product-grid">
   <div>
+    <img class="product-mark" src="img/appdoco-mark.svg" alt="" width="44" height="44">
     <p class="eyebrow">Application delivery</p>
     <h2 id="appdoco-title"><span class="accent">AppDoco:</span> application delivery intelligence</h2>
     <p class="question">What sits in front of each application?</p>
